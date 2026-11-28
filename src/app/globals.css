@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Design tokens from the Figma design system ([INTERNAL] Design system). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-noto-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg-primary: #ffffff;
+  --color-brand-primary: #9557f2; /* violet/500 */
+  --color-brand-primary-alt: #7e2cd5;
+  --color-brand-section: #3a0067;
+  --color-brand-solid: #d029b3;
+  --color-text-primary: #0b0b0b;
+  --color-text-secondary: #272727;
+  --color-text-brand: #3a0067;
+  --color-border-secondary: #e6e6e6;
+  --color-slate-50: #f3f5fa;
+  --color-slate-200: #d8dded;
+  --color-slate-700: #67659d;
+  --color-focus-ring: #00a1a0;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 50px;
+  --text-display-lg--letter-spacing: -0.88px;
+  --text-display-md: 32px;
+  --text-display-md--line-height: 38px;
+  --text-display-md--letter-spacing: -0.64px;
+  --text-display-sm: 24px;
+  --text-display-sm--line-height: 32px;
+  --text-xl: 20px;
+  --text-xl--line-height: 30px;
+  --text-md: 16px;
+  --text-md--line-height: 24px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-xs: 12px;
+  --text-xs--line-height: 18px;
+  --text-label-sm: 14px;
+  --text-label-sm--line-height: 18px;
+  --text-label-sm--letter-spacing: 1.4px;
+  --text-button-lg: 16px;
+  --text-button-lg--line-height: 28px;
+  --text-button-lg--letter-spacing: 1.6px;
+
+  --shadow-sm: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0px 0px 0px 2px #ffffff, 0px 0px 0px 4px #00a1a0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Gradients/angular-violet-purple-magenta: violet/500 → dark purple/950 →
+     magenta/500, sweeping clockwise from the right. Figma stretches angular
+     gradients to the box; on a ~108×48 button its 10%/90% stops land at
+     about 5%/95% of a true circle, so they're set that way here. */
+  --gradient-angular-violet-purple-magenta: conic-gradient(
+    from 90deg,
+    #9557f2 5%,
+    #3a0067 50%,
+    #e931cd 95%
+  );
+}
+
+/* A 1px inside stroke filled with the angular brand gradient (borders can't
+   take gradients with rounded corners, so it's a masked ring on ::before). */
+@utility border-gradient-brand {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-angular-violet-purple-magenta);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }

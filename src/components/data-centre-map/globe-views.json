@@ -1,0 +1,8 @@
+{
+  "global": { "center": [42.15, 18], "countries": [] },
+  "apac": {
+    "center": [111, 12],
+    "countries": ["India", "Thailand", "Vietnam", "Malaysia", "Singapore", "Indonesia", "Philippines", "South Korea", "Japan"]
+  },
+  "emea": { "center": [17.75, 28.15], "countries": ["United Kingdom", "Germany"] }
+}
