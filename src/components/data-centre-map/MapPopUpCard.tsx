@@ -100,7 +100,7 @@ export function MapPopUpCard({ title, card, style, transformOrigin, above, reduc
         href="#data-centres"
         className="flex h-12 w-full items-center justify-center rounded-[10px] bg-brand-solid px-7 text-button-lg text-white uppercase outline-none transition-[filter] hover:brightness-95 active:brightness-90 focus-visible:shadow-focus lg:w-auto"
       >
-        <span className="[text-box:trim-both_cap_alphabetic]">View data centres</span>
+        <span className="[text-box:trim-both_cap_alphabetic]">Explore {title}</span>
       </a>
     </motion.div>
   );
