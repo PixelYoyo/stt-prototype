@@ -41,6 +41,8 @@ const REGION_SHADE: Record<ViewId, number[]> = {
 const CARD_GAP = 24;
 const DESKTOP_CARD_WIDTH = 402;
 const COMPACT_CARD_MAX_WIDTH = 343;
+/** Distance from the pin's centre to the card on mobile/tablet. */
+const COMPACT_CARD_GAP = 20;
 
 type Point = { x: number; y: number };
 type Selection = {
@@ -48,6 +50,8 @@ type Selection = {
   point: Point;
   style: React.CSSProperties;
   origin: string;
+  /** Mobile/tablet: where the card goes instead if it doesn't fit on screen below the pin. */
+  above?: { style: React.CSSProperties; origin: string };
   /** The layout the card was placed for; a resize invalidates it. */
   layoutKey: string;
 };
@@ -346,6 +350,7 @@ export function DataCentreMap() {
                   card={selection.pin.card}
                   style={selection.style}
                   transformOrigin={selection.origin}
+                  above={selection.above}
                   reducedMotion={reducedMotion}
                   onClose={closeCard}
                 />
@@ -391,10 +396,15 @@ function placeCard(x: number, y: number, size: number, isDesktop: boolean, stage
       : { style: { left: x - CARD_GAP - DESKTOP_CARD_WIDTH, top }, origin: `100% ${y - top}px` };
   }
   // Below the pin, centred on it and kept within the map's width (as in the
-  // Figma mobile/tablet examples). It may extend past the globe; the page scrolls.
+  // Figma mobile/tablet examples). If that runs off the bottom of the screen,
+  // the card moves above the pin instead (see MapPopUpCard).
   const width = Math.min(COMPACT_CARD_MAX_WIDTH, size);
   const left = Math.min(Math.max(x - width / 2, 0), size - width);
-  return { style: { width, left, top: y + 20 }, origin: `${x - left}px 0px` };
+  return {
+    style: { width, left, top: y + COMPACT_CARD_GAP },
+    origin: `${x - left}px 0px`,
+    above: { style: { width, left, bottom: size - (y - COMPACT_CARD_GAP) }, origin: `${x - left}px 100%` },
+  };
 }
 
 let measureCtx: CanvasRenderingContext2D | null = null;
